@@ -11,7 +11,7 @@ export const JOKER_VALUE = 30;
 export const MIN_NUMBER = 1;
 export const MAX_NUMBER = 13;
 
-const TILE_RE = /^(?:([krbo])(1[0-3]|[1-9])([ab])|J([ab]))$/;
+const TILE_RE = /^(?:([krbo])(1[0-3]|[1-9])([abcd])|J([abcd]))$/;
 
 export function isTileId(id) {
   return typeof id === 'string' && TILE_RE.test(id);
@@ -48,10 +48,10 @@ export function tileLabel(id) {
   return t.joker ? 'joker' : `${t.color} ${t.num}`;
 }
 
-/** All 106 tiles, unshuffled. */
-export function makeDeck() {
+/** 106 tiles for up to 4 players; two such sets (212) for 5 to 8. Unshuffled. */
+export function makeDeck(players = 4) {
   const ids = [];
-  for (const copy of ['a', 'b']) {
+  for (const copy of players > 4 ? ['a', 'b', 'c', 'd'] : ['a', 'b']) {
     for (const color of COLORS) {
       for (let n = MIN_NUMBER; n <= MAX_NUMBER; n++) ids.push(tileId(color, n, copy));
     }

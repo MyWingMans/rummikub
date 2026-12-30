@@ -459,3 +459,13 @@ body {
 .sp-hint { font-size: 1.8vh; color: var(--ink-dim); }
 .fs-unsupported [data-fullscreen], .is-fullscreen [data-fullscreen] { display: none; }
 .fs-unsupported .sp-row, .is-fullscreen .sp-row { display: none; }
+
+/* ---------------------------------------------------------------- 5 to 8 players: tighter rows so everyone fits */
+.lobby-players { grid-template-columns: 1fr 1fr; }
+.players:has(> :nth-child(5)) { gap: 0.6vh; }
+.players:has(> :nth-child(5)) .player { padding-top: 0.5vh; padding-bottom: 0.5vh; }
+.players:has(> :nth-child(5)) .name { font-size: 2.2vh; }
+.players:has(> :nth-child(5)) .count { font-size: 2.6vh; }
+.players:has(> :nth-child(5)) .meta { margin-top: 0.1vh; font-size: 1.4vh; }
+.overlay-card:has(tbody tr:nth-child(5)) { max-height: 96vh; overflow: auto; }
+.overlay-card:has(tbody tr:nth-child(5)) .scores td { padding-top: 0.5vh; padding-bottom: 0.5vh; font-size: 2.2vh; }

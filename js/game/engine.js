@@ -6,7 +6,7 @@ import { makeDeck, shuffle, mulberry32, rackValue } from './tiles.js';
 import { validateTurn } from './rules.js';
 
 export const MIN_PLAYERS = 2;
-export const MAX_PLAYERS = 4;
+export const MAX_PLAYERS = 8;
 export const RACK_SIZE = 14;
 export const TIMER_OPTIONS = [0, 30, 60, 120];
 
@@ -166,7 +166,7 @@ export function startRound(state, seed = (Math.random() * 2 ** 32) >>> 0) {
   if (state.players.length < MIN_PLAYERS) throw new Error(`Need at least ${MIN_PLAYERS} players`);
   if (state.phase === 'playing') throw new Error('Round already in progress');
   const s = clone(state);
-  const pool = shuffle(makeDeck(), mulberry32(seed));
+  const pool = shuffle(makeDeck(s.players.length), mulberry32(seed));
   s.round += 1;
   s.racks = {};
   s.melded = {};

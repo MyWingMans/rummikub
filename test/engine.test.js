@@ -23,16 +23,16 @@ function rig(s, { racks, board = [], melded = {}, pool }) {
 }
 
 describe('lobby', () => {
-  test('add, rename, remove, cap at 4', () => {
+  test('add, rename, remove, cap at 8', () => {
     let s = createGame();
-    for (const id of ['a', 'b', 'c', 'd']) s = addPlayer(s, { id, name: `  ${id}  name ` });
-    assert.equal(s.players.length, 4);
+    for (const id of ['a', 'b', 'c', 'd', 'f', 'g', 'h', 'i']) s = addPlayer(s, { id, name: `  ${id}  name ` });
+    assert.equal(s.players.length, 8);
     assert.equal(s.players[0].name, 'a name');
     assert.throws(() => addPlayer(s, { id: 'e', name: 'e' }), /full/);
     s = renamePlayer(s, 'a', 'Zed');
     assert.equal(s.players[0].name, 'Zed');
     s = removePlayer(s, 'b');
-    assert.deepEqual(s.players.map((p) => p.id), ['a', 'c', 'd']);
+    assert.deepEqual(s.players.map((p) => p.id), ['a', 'c', 'd', 'f', 'g', 'h', 'i']);
   });
   test('needs 2 players to start', () => {
     const s = addPlayer(createGame(), { id: 'a', name: 'A' });

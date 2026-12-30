@@ -20,7 +20,7 @@ describe('tiles', () => {
     assert.equal(tileValue('Ja'), 30);
   });
   test('rejects malformed ids', () => {
-    for (const bad of ['r0a', 'r14a', 'x5a', 'r5c', 'J', 'Jc', '', null, 5]) assert.equal(isTileId(bad), false, String(bad));
+    for (const bad of ['r0a', 'r14a', 'x5a', 'r5e', 'J', 'Je', '', null, 5]) assert.equal(isTileId(bad), false, String(bad));
   });
   test('sorting', () => {
     assert.deepEqual(sortByColor(['Ja', 'b2a', 'k9a', 'r1a', 'k3a']), ['k3a', 'k9a', 'r1a', 'b2a', 'Ja']);

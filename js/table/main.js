@@ -20,11 +20,11 @@ import qrcode from '../../vendor/qrcode.mjs';
 const params = new URLSearchParams(location.search);
 const forcedCode = params.get('code'); // dev harness pins a code
 // Watch mode (?bots=2..4): an all-bot game for testing. No room, nothing saved.
-const WATCH = Math.min(4, Math.max(0, Number(params.get('bots')) || 0)) >= 2 ? Math.min(4, Number(params.get('bots'))) : 0;
+const WATCH = Math.min(8, Math.max(0, Number(params.get('bots')) || 0)) >= 2 ? Math.min(8, Number(params.get('bots'))) : 0;
 const WATCH_LEVEL = params.get('level'); // easy | normal | mix (default)
 const THINK_MS = params.has('think') ? Math.max(0, Number(params.get('think'))) : null; // fixed bot "thinking" delay
 const STORE_KEY = `${APP_ID}:host${forcedCode ? ':' + forcedCode : ''}`;
-const BOT_NAMES = ['Robo Ada', 'Robo Bix', 'Robo Cog', 'Robo Dot'];
+const BOT_NAMES = ['Robo Ada', 'Robo Bix', 'Robo Cog', 'Robo Dot', 'Robo Eve', 'Robo Fox', 'Robo Gem', 'Robo Hal'];
 const $ = (id) => document.getElementById(id);
 
 // ------------------------------------------------------------------ state
@@ -160,7 +160,7 @@ function onMessage(clientId, msg) {
 
 function sanitizeSets(sets) {
   if (!Array.isArray(sets)) return [];
-  return sets.slice(0, 60).map((s) => (Array.isArray(s) ? s.slice(0, 20).map(String) : []));
+  return sets.slice(0, 80).map((s) => (Array.isArray(s) ? s.slice(0, 20).map(String) : []));
 }
 
 function reply(clientId, msg) {
