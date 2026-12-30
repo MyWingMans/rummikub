@@ -1,4 +1,4 @@
-# Tile Rummy
+# Tile Rummy 
 
 A tile-rummy game for playing in person. One shared screen is the **table** (an iPad in Safari, AirPlayed to a TV, or any laptop), and each player uses their **phone** as a private controller for their rack. It is a fully static site: plain HTML, CSS and JavaScript with no build step, no backend you run, and no accounts.
 
